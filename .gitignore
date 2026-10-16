@@ -1,0 +1,14 @@
+node_modules/
+.env
+data/
+*.log
+coverage/
+tmp/
+.build/
+output/*.json
+
+data-devnet/
+data-mainnet/
+data-devnet-sol/
+data-devnet-demo-sol/
+data-demo-*/

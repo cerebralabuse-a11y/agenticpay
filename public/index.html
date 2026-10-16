@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101012"><title>Agentic Pay · Owner console</title>
+<link rel="icon" href="/icons/lightning.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css"><script src="/app.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<aside class="rail" aria-label="Main navigation">
+<a class="rail-brand" href="#overview" aria-label="Agentic Pay home"><span class="icon icon-lightning" aria-hidden="true"></span></a>
+<nav>
+<a class="nav-item active" href="#overview" aria-current="page"><span class="icon icon-house" aria-hidden="true"></span><span>Console</span></a>
+<a class="nav-item" href="#agents"><span class="icon icon-users" aria-hidden="true"></span><span>Agents</span></a>
+<a class="nav-item" href="#activity"><span class="icon icon-receipt" aria-hidden="true"></span><span>Activity</span></a>
+</nav>
+<button id="settings-button" class="nav-item rail-bottom" aria-label="Open console settings"><span class="icon icon-gear" aria-hidden="true"></span><span>Settings</span></button>
+</aside>
+<header class="topbar"><a class="brand" href="#overview">Agentic <span>Pay</span></a><div class="top-actions"><span id="mode" class="network">Local console</span><button id="logout" class="account" aria-label="Lock owner console" title="Lock console"><span class="icon icon-lock-simple" aria-hidden="true"></span></button></div></header>
+<main id="main">
+<section id="login" class="login">
+<span class="login-kicker">Owner access</span><h1>Your agents.<br>Your limits.</h1><p>Connect to your local payment console to manage spending grants and follow every transaction.</p>
+<form id="login-form"><label for="owner-token">Owner token</label><input id="owner-token" type="password" autocomplete="off" required placeholder="Enter your owner token"><button class="primary" type="submit">Connect to console</button></form>
+<p class="login-help">Find your token in the server startup log. It stays in this browser session.</p>
+</section>
+<div id="console" class="workspace" hidden>
+<div class="primary-column">
+<section id="overview" class="overview">
+<div class="page-heading"><h1>Owner console</h1><p>Authorize spending for your AI agents. Keep control with clear limits.</p></div>
+<div class="balance-summary">
+<div class="allowance"><div class="metric-label">Spending allowance</div><div class="metric-value"><strong id="available">—</strong><span data-currency>SOL</span></div><div class="metric-caption">of <span id="budget-total">—</span> <span data-currency>SOL</span></div></div>
+<div class="wallet-summary"><div class="metric-label">Wallet funds</div><div class="metric-value wallet-value"><strong id="wallet-funds">—</strong><span data-currency>SOL</span></div><div class="small-metrics"><div><span>Spent</span><strong><span id="spent">—</span> <small data-currency>SOL</small></strong></div><div><span>Reserved</span><strong><span id="reserved">—</span> <small data-currency>SOL</small></strong></div></div></div>
+</div>
+<progress id="budget-progress" max="100" value="0" aria-label="Spending allowance used"></progress><div class="progress-labels"><span id="budget-used-label">No spending yet</span><span id="budget-available-label">Available</span></div>
+</section>
+<section id="agents" class="content-section"><div class="section-heading"><div><h2>Agent grants</h2><p>Manage your AI agents and their spending limits.</p></div><button id="create-agent" class="primary">Create agent</button></div><div id="grants" class="grants"></div></section>
+<section id="activity" class="content-section activity">
+<div class="section-heading"><div><h2>Transaction history</h2><p>Recent payments and confirmations from your agents.</p></div><button id="refresh" class="icon-button" aria-label="Refresh transactions" title="Refresh"><span class="icon icon-arrow-clockwise" aria-hidden="true"></span></button></div>
+<div class="table-wrap"><table><caption class="sr-only">Latest 100 agent payment attempts</caption><thead><tr><th scope="col">Date &amp; time</th><th scope="col">Agent</th><th scope="col">Amount</th><th scope="col">Recipient</th><th scope="col">Status</th><th scope="col">Receipt</th></tr></thead><tbody id="payments"></tbody></table></div><p id="no-payments" class="empty">No transactions yet. Your agents’ payments will appear here.</p>
+</section>
+<footer>Agentic Pay <span>·</span> Spending limits apply to transfers. Network fees are additional.</footer>
+</div>
+<aside class="inspector" aria-label="Wallet details">
+<section class="wallet-details"><h2>Wallet details</h2><p id="wallet-description">Your agent spending wallet.</p><label>Wallet address</label><button id="wallet-copy" class="address-button" title="Copy full wallet address"><span id="wallet-address">—</span><span class="icon icon-copy" aria-hidden="true"></span></button><div id="notice" class="notice"></div>
+<div class="wallet-actions"><button id="balance-button" class="secondary"><span class="icon icon-arrow-clockwise" aria-hidden="true"></span>Check balance</button><button id="copy-address" class="secondary"><span class="icon icon-copy" aria-hidden="true"></span>Copy address</button></div><p id="balance" class="balance-feedback" role="status"></p>
+</section>
+<section class="approved-service"><h2>Approved service</h2><p>A small utility for your agent’s data workflows.</p><div class="service-title"><span class="service-icon"><span class="icon icon-code" aria-hidden="true"></span></span><div><h3>CSV Converter</h3><div class="service-price"><strong id="service-price">—</strong> <span data-currency>SOL</span> <span class="muted">/ purchase</span></div></div></div>
+<dl class="service-details"><div><dt>Network</dt><dd id="chain">Solana devnet</dd></div><div><dt>Limit</dt><dd>1,000 rows · 16,000 characters</dd></div><div><dt>Merchant</dt><dd>Demo merchant</dd></div></dl><p class="service-help">Ask your connected agent to prepare a conversion and pay within its grant.</p><details class="example-details"><summary>Example request</summary><code id="example"></code></details>
+</section>
+</aside>
+</div>
+</main>
+<dialog id="grant-dialog" aria-labelledby="grant-dialog-title">
+<div class="dialog-heading"><div><h2 id="grant-dialog-title">Create an agent</h2><p>Give your agent a name and a spending allowance.</p></div><button class="icon-button" id="close-grant" aria-label="Close agent form"><span class="icon icon-x" aria-hidden="true"></span></button></div>
+<form id="grant-form"><label for="agent-name">Agent name</label><input id="agent-name" name="name" required maxlength="80" placeholder="Research assistant"><div class="form-grid"><div><label for="total">Total budget (<span data-currency>SOL</span>)</label><input id="total" name="total" type="number" value="0.05" min="0.000000001" step="0.000000001" required></div><div><label for="per-payment">Per payment (<span data-currency>SOL</span>)</label><input id="per-payment" name="perPayment" type="number" value="0.02" min="0.000000001" step="0.000000001" required></div><div><label for="daily">Daily budget (<span data-currency>SOL</span>)</label><input id="daily" name="daily" type="number" value="0.05" min="0.000000001" step="0.000000001" required></div><div><label for="expiry">Expires in (days)</label><input id="expiry" name="days" type="number" value="7" min="1" max="365" required></div></div><p class="form-note">Limits control spending. They do not fund the wallet.</p><button class="primary" type="submit">Create agent credential</button></form>
+<div id="credential" hidden><h3>Save your agent credential</h3><p>This token is shown once. Copy the configuration before closing this window.</p><textarea id="credential-config" rows="10" readonly aria-label="MCP client configuration"></textarea><button id="copy-credential" class="secondary"><span class="icon icon-copy" aria-hidden="true"></span>Copy configuration</button></div><p id="grant-message" class="form-error" role="status"></p>
+</dialog>
+<dialog id="settings-dialog" aria-labelledby="settings-title"><div class="dialog-heading"><h2 id="settings-title">Console settings</h2><button id="close-settings" class="icon-button" aria-label="Close settings"><span class="icon icon-x" aria-hidden="true"></span></button></div><dl class="settings-details"><div><dt>Network</dt><dd id="settings-network">—</dd></div><div><dt>Payment mode</dt><dd id="settings-mode">—</dd></div><div><dt>Currency</dt><dd id="settings-currency">—</dd></div></dl><p>Network and wallet settings are configured by the local service.</p><button id="settings-lock" class="secondary"><span class="icon icon-lock-simple" aria-hidden="true"></span>Lock console</button></dialog>
+<div id="message" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
